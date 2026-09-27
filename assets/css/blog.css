@@ -97,6 +97,7 @@ body.blog-body {
 }
 
 .blog-nav__brand span {
+  color: inherit;
   opacity: .45;
 }
 
