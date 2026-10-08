@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CY44R3CDRD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CY44R3CDRD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  gtag('config', 'G-CY44R3CDRD');
-</script>
+    gtag('config', 'G-CY44R3CDRD');
+  </script>
 
     <title>
       {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
@@ -27,7 +27,7 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("blog-theme");
+          var t = localStorage.getItem("theme");
           if (t !== "light" && t !== "dark") {
             t = window.matchMedia("(prefers-color-scheme: light)").matches
               ? "light"
@@ -61,12 +61,13 @@
     <meta name="twitter:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines }}">
 
     {% if page.thumbnail %}
-    <meta name="twitter:image" content="{{ page.thumbnail | absolute_url }}">
+    {% assign social_image = page.thumbnail | absolute_url %}
+    {% else %}
+    {% assign social_image = '/assets/img/og-preview.png' | absolute_url %}
     {% endif %}
 
-    {% if page.thumbnail %}
-    <meta property="og:image" content="{{ page.thumbnail | absolute_url }}">
-    {% endif %}
+    <meta property="og:image" content="{{ social_image }}">
+    <meta name="twitter:image" content="{{ social_image }}">
 
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
 
@@ -83,10 +84,7 @@
       </a>
 
       <nav class="blog-nav__right" aria-label="Blog navigation">
-        <a href="{{ '/' | relative_url }}" class="blog-nav__back">
-          <span aria-hidden="true">↗</span>
-          Portfolio
-        </a>
+        <a href="{{ '/' | relative_url }}" class="blog-nav__back">Portfolio <span aria-hidden="true">↗</span>    </a>
 
         <button
           class="theme-toggle"
