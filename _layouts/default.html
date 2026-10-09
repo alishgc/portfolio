@@ -4,26 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CY44R3CDRD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-CY44R3CDRD');
-  </script>
-
+    <!-- SEO -->
     <title>
-      {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
+      {% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title |
+      default: 'alish.gc' | escape }}
     </title>
-    {% if page.excerpt %}
-    <meta
-      name="description"
-      content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}"
-    />
-    {% endif %}
 
+    <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}" />
+
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CY44R3CDRD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-CY44R3CDRD");
+    </script>
+
+    <!-- Theme initialization -->
     <script>
       (function () {
         try {
@@ -40,6 +42,7 @@
       })();
     </script>
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -47,30 +50,38 @@
       rel="stylesheet"
     />
 
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="{{ '/style.css' | relative_url }}" />
     <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}" />
-    <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}">
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/syntax.css' | relative_url }}"
+    />
 
-    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-    <meta property="og:title" content="{{ page.title | default: site.title }}">
-    <meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines }}">
-    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="{{ site.title | default: 'alish.gc' | escape }}" />
+    <meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
+    <meta property="og:description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 | escape }}" />
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
+    <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}" />
 
-    <meta name="twitter:card" content="{% if page.thumbnail %}summary_large_image{% else %}summary{% endif %}">
-    <meta name="twitter:title" content="{{ page.title | default: site.title }}">
-    <meta name="twitter:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines }}">
+    <!-- Social preview image -->
+    {% if page.thumbnail %} {% assign social_image = page.thumbnail |
+    absolute_url %} {% else %} {% assign social_image =
+    '/assets/img/og-preview.png' | absolute_url %} {% endif %}
 
-    {% if page.thumbnail %}
-    {% assign social_image = page.thumbnail | absolute_url %}
-    {% else %}
-    {% assign social_image = '/assets/img/og-preview.png' | absolute_url %}
-    {% endif %}
+    <meta property="og:image" content="{{ social_image }}" />
+    <meta property="og:image:alt" content="{{ page.title | default: site.title | escape }}" />
 
-    <meta property="og:image" content="{{ social_image }}">
-    <meta name="twitter:image" content="{{ social_image }}">
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}" />
+    <meta name="twitter:description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 | escape }}" />
+    <meta name="twitter:image" content="{{ social_image }}" />
+    <meta name="twitter:image:alt" content="{{ page.title | default: site.title | escape }}" />
 
-    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
-
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}" />
   </head>
 
   <body class="blog-body">
@@ -84,7 +95,9 @@
       </a>
 
       <nav class="blog-nav__right" aria-label="Blog navigation">
-        <a href="{{ '/' | relative_url }}" class="blog-nav__back">Portfolio <span aria-hidden="true">↗</span>    </a>
+        <a href="{{ '/' | relative_url }}" class="blog-nav__back"
+          >Portfolio <span aria-hidden="true">↗</span>
+        </a>
 
         <button
           class="theme-toggle"
