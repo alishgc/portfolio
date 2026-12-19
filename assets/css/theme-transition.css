@@ -27,7 +27,7 @@
 }
 
 .theme-toggle:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   border-color: var(--accent);
   background: var(--surface-hover, var(--surface-2, var(--surface)));
   box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
@@ -39,10 +39,10 @@
 }
 
 .theme-toggle:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
 }
 
 .theme-toggle svg {
@@ -138,10 +138,10 @@
   transition: none !important;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 760px), (pointer: coarse) {
   .theme-toggle {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
 }
 

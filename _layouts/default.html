@@ -70,9 +70,16 @@
     <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}" />
 
     <!-- Social preview image -->
-    {% if page.thumbnail %} {% assign social_image = page.thumbnail |
-    absolute_url %} {% else %} {% assign social_image =
-    '/assets/img/og-preview.png' | absolute_url %} {% endif %}
+    {% assign social_path = page.og_image | default: page.thumbnail %}
+    {% if social_path %}
+      {% assign social_ext = social_path | split: '.' | last | downcase %}
+      {% if social_ext == 'svg' %}
+        {% assign social_path = '/assets/img/og-preview.png' %}
+      {% endif %}
+      {% assign social_image = social_path | absolute_url %}
+    {% else %}
+      {% assign social_image = '/assets/img/og-preview.png' | absolute_url %}
+    {% endif %}
 
     <meta property="og:image" content="{{ social_image }}" />
     <meta property="og:image:alt" content="{{ page.title | default: site.title | escape }}" />

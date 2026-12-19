@@ -30,7 +30,7 @@ layout: default
           <circle cx="18" cy="19" r="3"/>
           <path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/>
         </svg>
-        <span>Share</span>
+        <span data-share-label>Share</span>
       </button>
     </div>
 
@@ -45,7 +45,7 @@ layout: default
 
   {% if page.thumbnail %}
   <figure class="post__hero-wrap">
-    <img class="post__hero" src="{{ page.thumbnail | relative_url }}" alt="" loading="eager">
+    <img class="post__hero" src="{{ page.thumbnail | relative_url }}" alt="{{ page.title | escape }}" loading="eager">
   </figure>
   {% endif %}
 
@@ -118,7 +118,7 @@ layout: default
           <path d="M10 13a5 5 0 0 0 7.07 0l2-2a5 5 0 0 0-7.07-7.07l-1.14 1.13"/>
           <path d="M14 11a5 5 0 0 0-7.07 0l-2 2a5 5 0 0 0 7.07 7.07l1.13-1.13"/>
         </svg>
-        <span class="share-btn__label">Copy link</span>
+        <span class="share-btn__label" data-share-label>Copy link</span>
       </button>
     </div>
   </section>

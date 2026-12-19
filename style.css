@@ -25,6 +25,7 @@
   --ink: #f0f0f0;
   --ink-dim: #888888;
   --accent: #e8964a;
+  --accent-ink: #e8964a;
   color-scheme: dark;
 }
 
@@ -39,6 +40,7 @@
   --ink: #111111;
   --ink-dim: #666666;
   --accent: #e8964a;
+  --accent-ink: #b45309;
   color-scheme: light;
 }
 
@@ -53,6 +55,7 @@
     --ink: #111111;
     --ink-dim: #666666;
     --accent: #e8964a;
+    --accent-ink: #b45309;
     color-scheme: light;
   }
 }
@@ -143,7 +146,7 @@ a {
   transition: color 0.2s ease;
   padding: 8px 0;
 }
-.blog-nav__link:hover { color: var(--accent); }
+.blog-nav__link:hover { color: var(--accent-ink); }
 
 /* ============================================
    PRELOADER
@@ -282,7 +285,7 @@ a {
 }
 .hero__links a svg { width: 20px; height: 20px; }
 .hero__links a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   border-color: var(--accent);
   background: var(--surface);
   transform: translateY(-2px);
@@ -406,7 +409,7 @@ a {
 }
 
 .project-card:hover .project-header svg {
-  color: var(--accent);
+  color: var(--accent-ink);
   transform: translate(3px, -3px);
 }
 
@@ -459,7 +462,7 @@ a {
 }
 
 .footer-right a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ============================================
