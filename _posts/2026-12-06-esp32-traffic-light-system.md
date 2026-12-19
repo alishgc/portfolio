@@ -4,6 +4,7 @@ title: "Wi-Fi Controlled Traffic Light on the ESP32 with a Browser Dashboard"
 date: 2026-12-06 14:30:00 +0545
 thumbnail: /assets/img/post_img/traffic-light/traffic-light-system-esp32.jpg
 excerpt: "How I built a three-LED traffic light on an ESP32 that hosts its own Wi-Fi network and web dashboard, with manual and automatic modes driven by millis()."
+published: false
 ---
 
 A small traffic light system around an ESP32. The board creates its own Wi-Fi network and serves a web dashboard, and from any phone or laptop connected to that network I can switch the LEDs manually or start an automatic cycle. No router or internet connection is needed.
