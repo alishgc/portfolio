@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function finishLoad(){
     if (preloader) preloader.classList.add('is-done');
     document.body.classList.remove('is-loading');
-    startTypewriter();
   }
 
   // Fallback in case something blocks the interval
@@ -40,26 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3500);
   });
 
-
-  /* ===============================
-     THEME TOGGLE
-  =============================== */
-  const root = document.documentElement;
-  const toggle = document.getElementById('themeToggle') || document.querySelector('[data-theme-toggle]');
-
-  function currentTheme(){
-    const explicit = root.getAttribute('data-theme');
-    if (explicit === 'dark' || explicit === 'light') return explicit;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-  }
 
   /* ===============================
      DYNAMIC FOOTER YEAR

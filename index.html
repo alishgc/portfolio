@@ -44,9 +44,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="assets/css/theme-transition.css" />
 
     <!-- Favicons -->
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
     <!-- Google tag (gtag.js) -->
@@ -69,7 +70,7 @@
       <nav class="blog-nav__right" aria-label="Site navigation">
         <a href="/blog/" class="blog-nav__link">Blog <span aria-hidden="true">↗</span></a>
         
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light/dark theme">
+        <button class="theme-toggle" id="themeToggle" data-theme-toggle type="button" aria-label="Toggle light/dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
@@ -205,6 +206,7 @@
       </div>
     </footer>
 
+    <script src="assets/js/theme.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

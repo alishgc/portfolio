@@ -3,21 +3,43 @@ layout: default
 permalink: /404.html
 ---
 
-<section class="post">
-  <div class="post__header">
-    <p class="post__eyebrow">404 · PAGE NOT FOUND</p>
-
-    <h1>This page doesn't exist.</h1>
-
-    <p class="post__excerpt">
-      The link may be broken, the page may have moved, or the URL may be wrong.
-    </p>
+<section class="not-found" aria-labelledby="not-found-title">
+  <div class="section-heading not-found__eyebrow">
+    <span>Error 404</span>
+    <span class="section-heading__line"></span>
+    <span>Page not found</span>
   </div>
 
-  <div class="post__body">
-    
-    <p>
-      <a href="{{ '/blog/' | relative_url }}">← Back to blog</a>
-    </p>
+  <div class="not-found__grid">
+    <div class="not-found__code" aria-hidden="true">
+      <span>4</span><span class="not-found__zero">0</span><span>4</span>
+    </div>
+
+    <div class="not-found__content">
+      <h1 class="not-found__title" id="not-found-title">This page doesn't exist.</h1>
+
+      <p class="not-found__intro">
+        The link may be broken, the page may have moved, or the URL may be wrong.
+        Let's get you back to somewhere useful.
+      </p>
+
+      <div class="not-found__actions">
+        <a class="not-found__btn not-found__btn--primary" href="{{ '/' | relative_url }}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m11 18-6-6 6-6" />
+          </svg>
+          Back to home
+        </a>
+
+        <a class="not-found__btn" href="{{ '/blog/' | relative_url }}">
+          Read the blog
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
   </div>
 </section>

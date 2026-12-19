@@ -1,37 +1,10 @@
 /* ============================================
    BLOG.JS
 
-   - Theme toggle with localStorage persistence
    - Share buttons with native share / copy fallback
+
+   (Theme switching lives in assets/js/theme.js)
 ============================================ */
-
-
-/* ===============================
-   THEME TOGGLE
-=============================== */
-
-const root = document.documentElement;
-const KEY = 'theme';
-
-function currentTheme() {
-  return root.getAttribute('data-theme') === 'light'
-    ? 'light'
-    : 'dark';
-}
-
-function setTheme(theme) {
-  root.setAttribute('data-theme', theme);
-
-  try {
-    localStorage.setItem(KEY, theme);
-  } catch (e) {}
-}
-
-document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-  button.addEventListener('click', () => {
-    setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
-  });
-});
 
 
 /* ===============================
